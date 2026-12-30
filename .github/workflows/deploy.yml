@@ -119,7 +119,7 @@ jobs:
                 "ENABLE_SWAGGER=false" \
                 "CORS_ORIGIN=*" \
                 "CACHE_TTL_SECONDS=300" \
-                "SHOPPINGMAPS_API_BIND=0.0.0.0" \
+                "SHOPPINGMAPS_API_BIND=127.0.0.1" \
                 "SHOPPINGMAPS_API_PORT=3600" \
                 "SHOPPINGMAPS_POSTGRES_PORT=5436" \
                 "SHOPPINGMAPS_REDIS_PORT=6383" \

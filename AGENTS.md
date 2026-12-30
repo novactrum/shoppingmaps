@@ -23,3 +23,4 @@ The project uses Apple's official `xcrun mcpbridge`:
 - **State Management**: `@Observable` classes marked `@MainActor`, injected with `@State`, `@Bindable`, or `@Environment`.
 - **Formatting**: Always modern `FormatStyle` (e.g. `formatted(.number)`, `formatted(date:time:)`).
 - **Persistence**: SwiftData offline-first for shopping mall layouts, stores, and indoor routing graphs.
+- **API Endpoint**: `https://shoppingmaps-api.novactrum.com.br` (backend Docker bound to loopback `127.0.0.1:3600` behind Nginx + TLS; strict iOS ATS enabled).

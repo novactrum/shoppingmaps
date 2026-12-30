@@ -11,7 +11,7 @@ services:
     container_name: shoppingmaps-api
     restart: unless-stopped
     ports:
-      - "${SHOPPINGMAPS_API_BIND:-0.0.0.0}:${SHOPPINGMAPS_API_PORT:-3600}:3000"
+      - "${SHOPPINGMAPS_API_BIND:-127.0.0.1}:${SHOPPINGMAPS_API_PORT:-3600}:3000"
     environment:
       NODE_ENV: production
       HOST: 0.0.0.0
