@@ -123,10 +123,10 @@ Exemplo: [`brazil-santacatarina-florianopolis-villaromanashopping.json`](ios/Sho
 ### Passo a Passo
 
 1. **Backend & Docker (VPS `vps-novactrum` — `/opt/novactrum/products/shoppingmaps`):**
-   Stack isolada (`shoppingmaps-api` na porta `3600`, `shoppingmaps-postgres` em `127.0.0.1:5436`, `shoppingmaps-redis` em `127.0.0.1:6383`) populada automaticamente pelos JSONs em `shared/configs/`:
+   Stack isolada (`shoppingmaps-api` em `127.0.0.1:3600`, `shoppingmaps-postgres` em `127.0.0.1:5436`, `shoppingmaps-redis` em `127.0.0.1:6383`) populada automaticamente pelos JSONs em `shared/configs/`:
    ```bash
    docker compose up -d --build
-   # Endpoints ativos (IP numérico temporário): http://76.13.234.127:3600/v1/malls
+   # Endpoint público HTTPS (via Nginx + TLS): https://shoppingmaps-api.novactrum.com.br/v1/malls
    ```
 
 2. **Clone o repositório:**
