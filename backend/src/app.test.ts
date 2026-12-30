@@ -184,6 +184,49 @@ describe("ShoppingMaps API contract tests", () => {
       "application/problem+json"
     );
 
+    const unknownRouteRes = await app.inject({
+      method: "GET",
+      url: "/v1/route-that-does-not-exist",
+    });
+    expect(unknownRouteRes.statusCode).toBe(404);
+    expect(unknownRouteRes.headers["content-type"]).toContain(
+      "application/problem+json"
+    );
+    expect(unknownRouteRes.json()).toMatchObject({
+      status: 404,
+      type: "https://api.shoppingmaps.app/errors/not-found",
+    });
+
+    await app.close();
+  });
+
+  it("returns 503 on /health when Postgres is unreachable", async () => {
+    const { database, cache, mallRepo } = createInMemoryDeps();
+    const downDb: IDatabaseClient = {
+      ...database,
+      ping: async () => false,
+    };
+    const env = new EnvConfig({
+      NODE_ENV: "test",
+      AUTO_MIGRATE: "false",
+      ENABLE_SWAGGER: "false",
+    });
+
+    const { app } = await new FastifyAppBuilder({
+      env,
+      database: downDb,
+      cache,
+      mallRepo,
+    }).build();
+
+    const healthRes = await app.inject({ method: "GET", url: "/health" });
+    expect(healthRes.statusCode).toBe(503);
+    expect(healthRes.json()).toMatchObject({
+      status: "degraded",
+      service: "shoppingmaps-api",
+      services: { postgres: "unreachable", redis: "healthy" },
+    });
+
     await app.close();
   });
 });

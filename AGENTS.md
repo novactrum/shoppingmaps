@@ -5,8 +5,8 @@ This repository contains the `ShoppingMaps` project ("O Waze para Shoppings e Am
 ## Guidelines & Rules
 
 All code and design contributions must follow:
-1. [Swift Guidelines](file:///Users/lucas/Documents/Develop/shoppingmaps/.agents/rules/swift-guidelines.md)
-2. [iOS ShoppingMaps Standards](file:///Users/lucas/Documents/Develop/shoppingmaps/.agents/rules/ios-shoppingmaps-standards.md)
+1. [Swift Guidelines](file:///Users/lucas/Documents/Develop/novactrum/products/shoppingmaps/.agents/rules/swift-guidelines.md)
+2. [iOS ShoppingMaps Standards](file:///Users/lucas/Documents/Develop/novactrum/products/shoppingmaps/.agents/rules/ios-shoppingmaps-standards.md)
 3. Available Skills in `.agents/skills/`:
    - iOS: `swiftui-patterns`, `swiftui-layout-components`, `swiftui-gestures`, `swiftui-animation`, `mapkit`, `swiftdata`, `swift-architecture`, `swift-concurrency`, `swift-charts`, `ios-localization`, `widgetkit`.
 

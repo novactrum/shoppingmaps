@@ -1,5 +1,6 @@
 import SwiftUI
 import SwiftData
+import os
 
 @main
 struct ShoppingMapsApp: App {
@@ -15,8 +16,11 @@ struct ShoppingMapsApp: App {
         do {
             return try ModelContainer(for: schema, configurations: [modelConfiguration])
         } catch {
+            let logger = Logger(subsystem: "com.novactrum.shoppingmaps", category: "Persistence")
+            #if DEBUG
             // Resiliência de Desenvolvimento: Se o schema foi alterado (ex: migração UUID -> Int),
             // remove o banco local antigo incompatível e recria o container limpo.
+            logger.warning("Falha ao abrir store SwiftData em DEBUG; recriando store local: \(error.localizedDescription, privacy: .public)")
             let storeURL = modelConfiguration.url
             try? FileManager.default.removeItem(at: storeURL)
 
@@ -30,6 +34,16 @@ struct ShoppingMapsApp: App {
             } catch {
                 fatalError("Não foi possível inicializar o ModelContainer do SwiftData: \(error)")
             }
+            #else
+            // Em Release, nunca apaga dados do usuário: registra a falha e tenta fallback em memória.
+            logger.fault("Falha ao abrir store SwiftData em Release; usando container em memória sem apagar dados: \(error.localizedDescription, privacy: .public)")
+            let inMemoryConfiguration = ModelConfiguration(schema: schema, isStoredInMemoryOnly: true)
+            do {
+                return try ModelContainer(for: schema, configurations: [inMemoryConfiguration])
+            } catch {
+                fatalError("Não foi possível inicializar o ModelContainer em memória do SwiftData: \(error)")
+            }
+            #endif
         }
     }()
 

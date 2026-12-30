@@ -6,7 +6,7 @@ import rateLimit from "@fastify/rate-limit";
 import swagger from "@fastify/swagger";
 import swaggerUi from "@fastify/swagger-ui";
 import type { EnvConfig } from "./config/EnvConfig.js";
-import { AppError, InternalError } from "./domain/errors/AppError.js";
+import { AppError, InternalError, NotFoundError } from "./domain/errors/AppError.js";
 import type {
   ICacheService,
   IDatabaseClient,
@@ -51,9 +51,16 @@ export class FastifyAppBuilder {
     const cache =
       this.deps.cache ?? new RedisCacheService(env.values.REDIS_URL);
 
+    /* Fastify 5 rejeita trustProxy numérico (fail-closed + erro de TS); usa CIDRs confiáveis de proxy local/Docker */
     const app = Fastify({
       logger: env.values.NODE_ENV !== "test",
-      trustProxy: true,
+      trustProxy: [
+        "127.0.0.1",
+        "::1",
+        "10.0.0.0/8",
+        "172.16.0.0/12",
+        "192.168.0.0/16",
+      ],
     });
 
     await app.register(compress, { global: true });
@@ -87,11 +94,35 @@ export class FastifyAppBuilder {
           .status(error.statusCode)
           .send(error.toProblemDetails(request.url));
       }
+
+      const fastifyError = error as { statusCode?: number; message?: string };
+      if (fastifyError.statusCode === 429) {
+        return reply.status(429).send({
+          type: "https://api.shoppingmaps.app/errors/rate-limit",
+          title: "Muitas requisições",
+          status: 429,
+          detail:
+            fastifyError.message ||
+            "Limite de requisições excedido. Aguarde antes de tentar novamente.",
+          instance: request.url,
+        });
+      }
+
       request.log.error(error);
       const internal = new InternalError();
       return reply
         .status(internal.statusCode)
         .send(internal.toProblemDetails(request.url));
+    });
+
+    app.setNotFoundHandler((request, reply) => {
+      reply.header("Content-Type", "application/problem+json");
+      const notFound = new NotFoundError(
+        `Rota ${request.method} ${request.url} não encontrada.`
+      );
+      return reply
+        .status(notFound.statusCode)
+        .send(notFound.toProblemDetails(request.url));
     });
 
     const mallRepo = this.deps.mallRepo ?? new MallRepository(database);

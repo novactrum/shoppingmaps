@@ -22,7 +22,9 @@ export class HealthController {
       this.cache.ping(),
     ]);
 
-    return reply.status(200).send({
+    const statusCode = dbOk ? 200 : 503;
+
+    return reply.status(statusCode).send({
       status: dbOk && redisOk ? "ok" : "degraded",
       service: "shoppingmaps-api",
       timestamp: Date.now(),
