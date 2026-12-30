@@ -15,6 +15,11 @@ export class PostgresDatabase implements IDatabaseClient {
       max: 15,
       idleTimeoutMillis: 30_000,
       connectionTimeoutMillis: 5_000,
+      statement_timeout: 10_000,
+    });
+
+    this.pool.on("error", (err) => {
+      console.error("[PostgresDatabase] Erro inesperado no pool do PostgreSQL:", err.message);
     });
   }
 

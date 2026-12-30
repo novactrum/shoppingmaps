@@ -9,10 +9,12 @@ export class RedisCacheService implements ICacheService {
 
   constructor(redisUrl: string) {
     this.client = new Redis(redisUrl, {
-      maxRetriesPerRequest: 2,
+      maxRetriesPerRequest: 1,
+      enableOfflineQueue: false,
       enableReadyCheck: true,
       lazyConnect: true,
-      retryStrategy: (times) => (times > 3 ? null : Math.min(times * 100, 1000)),
+      connectTimeout: 2_000,
+      retryStrategy: (times) => Math.min(times * 250, 5_000),
     });
     this.client.on("error", () => undefined);
   }
@@ -62,10 +64,14 @@ export class RedisCacheService implements ICacheService {
 
   public async ping(): Promise<boolean> {
     try {
-      if (this.client.status !== "ready") {
-        await this.client.connect();
+      if (this.client.status === "ready") {
+        return (await this.client.ping()) === "PONG";
       }
-      return (await this.client.ping()) === "PONG";
+      if (this.client.status === "wait") {
+        await this.client.connect();
+        return (await this.client.ping()) === "PONG";
+      }
+      return false;
     } catch {
       return false;
     }

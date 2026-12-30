@@ -43,3 +43,10 @@ GPS tradicional perde precisão em ambientes internos (shoppings, galerias, cent
 - [ ] Compilação Xcode (`BuildProject`) limpa sem erros de Swift 6 concurrency.
 - [ ] Busca e cálculo de rota indoor funcionando em modo offline.
 - [ ] Zero credenciais ou tokens expostos no repositório público.
+
+## 9. Roadmap & Status de Entrega
+- [x] **Etapa 0:** Limpeza & Setup Inicial (XcodeGen, Swift 6 e strict concurrency).
+- [x] **Etapa 1:** Arquitetura Limpa & SwiftData (repositórios desacoplados, DTOs e JSON externo).
+- [x] **Etapa 2:** Motor de Mapa em 2 Estágios (`MAP` / `MALL-{andar}`, seletor de pisos, sync offline-first, tema dinâmico e rotas externas).
+- [ ] **Etapa 3 (Roadmap Pendente):** Busca & Descoberta Rápida (`MallSearchBarView`, filtros por chips e Bottom Sheet de detalhes da loja).
+- [ ] **Etapa 4 (Roadmap Pendente):** Motor de Roteamento Indoor Turn-by-Turn (grafo de corredores com A*, traçado animado e instruções passo a passo).
