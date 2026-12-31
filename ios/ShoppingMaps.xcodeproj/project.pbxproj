@@ -15,6 +15,7 @@
 		4F418A6B7E746C7F996DC73C /* ExternalNavigationSheetView.swift in Sources */ = {isa = PBXBuildFile; fileRef = 233B7CB008D0E55F59C2F477 /* ExternalNavigationSheetView.swift */; };
 		5C5D27E034C7AB32B9A0DE29 /* StoreCategory.swift in Sources */ = {isa = PBXBuildFile; fileRef = 314EC4C5DD70474F63278A2F /* StoreCategory.swift */; };
 		64369E63C9DE2E5236E1B477 /* MallModels.swift in Sources */ = {isa = PBXBuildFile; fileRef = DA864D4F5F6E00C687982331 /* MallModels.swift */; };
+		667B280E6CC3A73F6C5C315F /* ShoppingMapsTests.swift in Sources */ = {isa = PBXBuildFile; fileRef = D71A700E36E202335331B967 /* ShoppingMapsTests.swift */; };
 		678C6F7E93B0DBCDEF53B449 /* MapStage.swift in Sources */ = {isa = PBXBuildFile; fileRef = 6D31ED147FB9FE5D658389C5 /* MapStage.swift */; };
 		74BBBEEBDAE7ABDC99B3BE84 /* LoadMallConfigUseCase.swift in Sources */ = {isa = PBXBuildFile; fileRef = 9EF11BFD6C57CFBF49FCC068 /* LoadMallConfigUseCase.swift */; };
 		7785FE21B7B1132D55F648C9 /* brazil-santacatarina-florianopolis-villaromanashopping.json in Resources */ = {isa = PBXBuildFile; fileRef = B817022BF6BBCE5568134FD1 /* brazil-santacatarina-florianopolis-villaromanashopping.json */; };
@@ -34,11 +35,22 @@
 		FAC22480EDA7468B1C852DA2 /* FloorPickerView.swift in Sources */ = {isa = PBXBuildFile; fileRef = C79A8DBF8427ED3FD8108166 /* FloorPickerView.swift */; };
 /* End PBXBuildFile section */
 
+/* Begin PBXContainerItemProxy section */
+		BF2DE7F285A78339E47A1725 /* PBXContainerItemProxy */ = {
+			isa = PBXContainerItemProxy;
+			containerPortal = 5B8A49E9DC03649DA8BB86B1 /* Project object */;
+			proxyType = 1;
+			remoteGlobalIDString = 339406DBEBCA67CAAF52D812;
+			remoteInfo = ShoppingMaps;
+		};
+/* End PBXContainerItemProxy section */
+
 /* Begin PBXFileReference section */
 		00714E8E7DA9FC6AEFDA90E2 /* MallConfigDTO.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = MallConfigDTO.swift; sourceTree = "<group>"; };
 		0790084A012FAB39477464A0 /* MallMapViewModel.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = MallMapViewModel.swift; sourceTree = "<group>"; };
 		0BE550164168342CBABBF159 /* ShoppingMapsApp.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = ShoppingMapsApp.swift; sourceTree = "<group>"; };
 		1ACF624F79D2BF11C88B4C61 /* IndoorMapView.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = IndoorMapView.swift; sourceTree = "<group>"; };
+		1D4E53DD358D27302D546DF8 /* ShoppingMapsTests.xctest */ = {isa = PBXFileReference; includeInIndex = 0; lastKnownFileType = wrapper.cfbundle; path = ShoppingMapsTests.xctest; sourceTree = BUILT_PRODUCTS_DIR; };
 		1F70C95C20F0346229C26634 /* URLSessionMallNetworkService.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = URLSessionMallNetworkService.swift; sourceTree = "<group>"; };
 		204F444B4184CC534A4747A8 /* ShoppingMaps.app */ = {isa = PBXFileReference; includeInIndex = 0; lastKnownFileType = wrapper.application; path = ShoppingMaps.app; sourceTree = BUILT_PRODUCTS_DIR; };
 		233B7CB008D0E55F59C2F477 /* ExternalNavigationSheetView.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = ExternalNavigationSheetView.swift; sourceTree = "<group>"; };
@@ -59,6 +71,7 @@
 		B0F04983ED70A5659B79C9F3 /* MallFloor2DPlanView.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = MallFloor2DPlanView.swift; sourceTree = "<group>"; };
 		B817022BF6BBCE5568134FD1 /* brazil-santacatarina-florianopolis-villaromanashopping.json */ = {isa = PBXFileReference; lastKnownFileType = text.json; path = "brazil-santacatarina-florianopolis-villaromanashopping.json"; sourceTree = "<group>"; };
 		C79A8DBF8427ED3FD8108166 /* FloorPickerView.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = FloorPickerView.swift; sourceTree = "<group>"; };
+		D71A700E36E202335331B967 /* ShoppingMapsTests.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = ShoppingMapsTests.swift; sourceTree = "<group>"; };
 		DA864D4F5F6E00C687982331 /* MallModels.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = MallModels.swift; sourceTree = "<group>"; };
 		F4E81ABC16874AF77C85EDD4 /* Info.plist */ = {isa = PBXFileReference; lastKnownFileType = text.plist; path = Info.plist; sourceTree = "<group>"; };
 		FD89D00F392B82B8D43CACFA /* SyncMallUseCase.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = SyncMallUseCase.swift; sourceTree = "<group>"; };
@@ -69,6 +82,7 @@
 			isa = PBXGroup;
 			children = (
 				4F9D9D4364355A28E85CCC56 /* ShoppingMapsApp */,
+				3784455E486CFE1DCAC10F34 /* ShoppingMapsTests */,
 				89596C3C0AC515D686EE7CFD /* Products */,
 			);
 			sourceTree = "<group>";
@@ -96,6 +110,14 @@
 				97BAB604ED23D0AC389BA5B6 /* ContentView.swift */,
 			);
 			path = Home;
+			sourceTree = "<group>";
+		};
+		3784455E486CFE1DCAC10F34 /* ShoppingMapsTests */ = {
+			isa = PBXGroup;
+			children = (
+				D71A700E36E202335331B967 /* ShoppingMapsTests.swift */,
+			);
+			path = ShoppingMapsTests;
 			sourceTree = "<group>";
 		};
 		398C9AB089E9EF14AEF6472F /* Theme */ = {
@@ -173,6 +195,7 @@
 			isa = PBXGroup;
 			children = (
 				204F444B4184CC534A4747A8 /* ShoppingMaps.app */,
+				1D4E53DD358D27302D546DF8 /* ShoppingMapsTests.xctest */,
 			);
 			name = Products;
 			sourceTree = "<group>";
@@ -303,6 +326,24 @@
 			productReference = 204F444B4184CC534A4747A8 /* ShoppingMaps.app */;
 			productType = "com.apple.product-type.application";
 		};
+		74BB7D124F0B2DD4C592F54B /* ShoppingMapsTests */ = {
+			isa = PBXNativeTarget;
+			buildConfigurationList = 9F1625579427FB5516F6CB9F /* Build configuration list for PBXNativeTarget "ShoppingMapsTests" */;
+			buildPhases = (
+				1B65F0B0017C39722640CFCF /* Sources */,
+			);
+			buildRules = (
+			);
+			dependencies = (
+				6955BB10C3629458F9A8B7C6 /* PBXTargetDependency */,
+			);
+			name = ShoppingMapsTests;
+			packageProductDependencies = (
+			);
+			productName = ShoppingMapsTests;
+			productReference = 1D4E53DD358D27302D546DF8 /* ShoppingMapsTests.xctest */;
+			productType = "com.apple.product-type.bundle.unit-test";
+		};
 /* End PBXNativeTarget section */
 
 /* Begin PBXProject section */
@@ -315,6 +356,9 @@
 					339406DBEBCA67CAAF52D812 = {
 						DevelopmentTeam = J747JQ5H3S;
 						ProvisioningStyle = Automatic;
+					};
+					74BB7D124F0B2DD4C592F54B = {
+						DevelopmentTeam = J747JQ5H3S;
 					};
 				};
 			};
@@ -333,6 +377,7 @@
 			projectRoot = "";
 			targets = (
 				339406DBEBCA67CAAF52D812 /* ShoppingMaps */,
+				74BB7D124F0B2DD4C592F54B /* ShoppingMapsTests */,
 			);
 		};
 /* End PBXProject section */
@@ -349,6 +394,14 @@
 /* End PBXResourcesBuildPhase section */
 
 /* Begin PBXSourcesBuildPhase section */
+		1B65F0B0017C39722640CFCF /* Sources */ = {
+			isa = PBXSourcesBuildPhase;
+			buildActionMask = 2147483647;
+			files = (
+				667B280E6CC3A73F6C5C315F /* ShoppingMapsTests.swift in Sources */,
+			);
+			runOnlyForDeploymentPostprocessing = 0;
+		};
 		3034CC821FEC63141969433D /* Sources */ = {
 			isa = PBXSourcesBuildPhase;
 			buildActionMask = 2147483647;
@@ -382,6 +435,14 @@
 		};
 /* End PBXSourcesBuildPhase section */
 
+/* Begin PBXTargetDependency section */
+		6955BB10C3629458F9A8B7C6 /* PBXTargetDependency */ = {
+			isa = PBXTargetDependency;
+			target = 339406DBEBCA67CAAF52D812 /* ShoppingMaps */;
+			targetProxy = BF2DE7F285A78339E47A1725 /* PBXContainerItemProxy */;
+		};
+/* End PBXTargetDependency section */
+
 /* Begin XCBuildConfiguration section */
 		242D0308FE72879060EC7B36 /* Debug */ = {
 			isa = XCBuildConfiguration;
@@ -409,6 +470,27 @@
 				TARGETED_DEVICE_FAMILY = "1,2";
 			};
 			name = Debug;
+		};
+		889022B24B0A54C972174D52 /* Release */ = {
+			isa = XCBuildConfiguration;
+			buildSettings = {
+				BUNDLE_LOADER = "$(TEST_HOST)";
+				DEVELOPMENT_TEAM = J747JQ5H3S;
+				GENERATE_INFOPLIST_FILE = YES;
+				IPHONEOS_DEPLOYMENT_TARGET = 17.0;
+				LD_RUNPATH_SEARCH_PATHS = (
+					"$(inherited)",
+					"@executable_path/Frameworks",
+					"@loader_path/Frameworks",
+				);
+				PRODUCT_BUNDLE_IDENTIFIER = com.lucas.shoppingmaps.ShoppingMapsTests;
+				SDKROOT = iphoneos;
+				SWIFT_STRICT_CONCURRENCY = complete;
+				SWIFT_VERSION = 6.0;
+				TARGETED_DEVICE_FAMILY = "1,2";
+				TEST_HOST = "$(BUILT_PRODUCTS_DIR)/ShoppingMaps.app/ShoppingMaps";
+			};
+			name = Release;
 		};
 		96A2424C0C034A9264C80648 /* Release */ = {
 			isa = XCBuildConfiguration;
@@ -465,6 +547,27 @@
 				SWIFT_VERSION = 5.0;
 			};
 			name = Release;
+		};
+		9C2E09EE135F37B2E1DF0578 /* Debug */ = {
+			isa = XCBuildConfiguration;
+			buildSettings = {
+				BUNDLE_LOADER = "$(TEST_HOST)";
+				DEVELOPMENT_TEAM = J747JQ5H3S;
+				GENERATE_INFOPLIST_FILE = YES;
+				IPHONEOS_DEPLOYMENT_TARGET = 17.0;
+				LD_RUNPATH_SEARCH_PATHS = (
+					"$(inherited)",
+					"@executable_path/Frameworks",
+					"@loader_path/Frameworks",
+				);
+				PRODUCT_BUNDLE_IDENTIFIER = com.lucas.shoppingmaps.ShoppingMapsTests;
+				SDKROOT = iphoneos;
+				SWIFT_STRICT_CONCURRENCY = complete;
+				SWIFT_VERSION = 6.0;
+				TARGETED_DEVICE_FAMILY = "1,2";
+				TEST_HOST = "$(BUILT_PRODUCTS_DIR)/ShoppingMaps.app/ShoppingMaps";
+			};
+			name = Debug;
 		};
 		BAEE8E7B66245BC133F12F2C /* Release */ = {
 			isa = XCBuildConfiguration;
@@ -564,6 +667,15 @@
 			buildConfigurations = (
 				242D0308FE72879060EC7B36 /* Debug */,
 				BAEE8E7B66245BC133F12F2C /* Release */,
+			);
+			defaultConfigurationIsVisible = 0;
+			defaultConfigurationName = Debug;
+		};
+		9F1625579427FB5516F6CB9F /* Build configuration list for PBXNativeTarget "ShoppingMapsTests" */ = {
+			isa = XCConfigurationList;
+			buildConfigurations = (
+				9C2E09EE135F37B2E1DF0578 /* Debug */,
+				889022B24B0A54C972174D52 /* Release */,
 			);
 			defaultConfigurationIsVisible = 0;
 			defaultConfigurationName = Debug;

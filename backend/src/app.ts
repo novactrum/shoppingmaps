@@ -151,12 +151,75 @@ export class FastifyAppBuilder {
 
     app.get("/health", healthController.check);
 
-    for (const prefix of ["/v1", ""]) {
-      app.get(`${prefix}/malls`, mallController.listMalls);
-      app.get(`${prefix}/malls/:slug`, mallController.getMallBySlug);
-      app.get(`${prefix}/malls/:slug/version`, mallController.getMallVersion);
-      app.get(`${prefix}/malls/:slug/stores`, mallController.searchStores);
-    }
+    app.get(
+      "/v1/malls",
+      {
+        schema: {
+          tags: ["Malls"],
+          summary: "Lista shoppings disponíveis",
+        },
+      },
+      mallController.listMalls
+    );
+    app.get(
+      "/v1/malls/:slug",
+      {
+        schema: {
+          tags: ["Malls"],
+          summary: "Retorna configuração completa de um shopping",
+          params: {
+            type: "object",
+            required: ["slug"],
+            properties: {
+              slug: { type: "string" },
+            },
+          },
+        },
+      },
+      mallController.getMallBySlug
+    );
+    app.get(
+      "/v1/malls/:slug/version",
+      {
+        schema: {
+          tags: ["Malls"],
+          summary: "Retorna versão do schema de um shopping",
+          params: {
+            type: "object",
+            required: ["slug"],
+            properties: {
+              slug: { type: "string" },
+            },
+          },
+        },
+      },
+      mallController.getMallVersion
+    );
+    app.get(
+      "/v1/malls/:slug/stores",
+      {
+        schema: {
+          tags: ["Malls"],
+          summary: "Busca lojas dentro de um shopping",
+          params: {
+            type: "object",
+            required: ["slug"],
+            properties: {
+              slug: { type: "string" },
+            },
+          },
+          querystring: {
+            type: "object",
+            properties: {
+              q: { type: "string" },
+              category: { type: "string" },
+              floor: { type: "string" },
+            },
+          },
+        },
+      },
+      mallController.searchStores
+    );
 
     const initializeDatabase = async (): Promise<number> => {
       const initializer = new DatabaseInitializer(
