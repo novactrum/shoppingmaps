@@ -229,4 +229,48 @@ describe("ShoppingMaps API contract tests", () => {
 
     await app.close();
   });
+
+  it("rejects unversioned /malls with RFC 9457 404 (G23)", async () => {
+    const { database, cache, mallRepo } = createInMemoryDeps();
+    const env = new EnvConfig({
+      NODE_ENV: "test",
+      AUTO_MIGRATE: "false",
+      ENABLE_SWAGGER: "false",
+    });
+
+    const { app } = await new FastifyAppBuilder({
+      env,
+      database,
+      cache,
+      mallRepo,
+    }).build();
+
+    const legacyRes = await app.inject({ method: "GET", url: "/malls" });
+    expect(legacyRes.statusCode).toBe(404);
+    expect(legacyRes.headers["content-type"]).toContain(
+      "application/problem+json"
+    );
+
+    await app.close();
+  });
+
+  it("rejects development default credentials in NODE_ENV=production (G03)", () => {
+    expect(() => new EnvConfig({ NODE_ENV: "production" })).toThrow();
+    expect(
+      () =>
+        new EnvConfig({
+          NODE_ENV: "production",
+          DATABASE_URL: "postgresql://shoppingmaps:strong_db_pass@postgres:5432/shoppingmaps_db",
+          REDIS_URL: "redis://:shoppingmaps_redis_dev@redis:6379",
+        })
+    ).toThrow();
+
+    const valid = new EnvConfig({
+      NODE_ENV: "production",
+      DATABASE_URL: "postgresql://shoppingmaps:strong_db_pass@postgres:5432/shoppingmaps_db",
+      REDIS_URL: "redis://:strong_redis_pass@redis:6379",
+    });
+    expect(valid.values.NODE_ENV).toBe("production");
+    expect(valid.values.ENABLE_SWAGGER).toBe(false);
+  });
 });

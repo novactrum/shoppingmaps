@@ -10,26 +10,45 @@ const booleanFlag = (defaultValue: boolean) =>
     return normalized === "true" || normalized === "1" || normalized === "yes";
   }, z.boolean());
 
-const EnvSchema = z.object({
-  NODE_ENV: z.enum(["development", "test", "production"]).default("development"),
-  HOST: z.string().default("0.0.0.0"),
-  PORT: z.coerce.number().int().min(1).max(65535).default(3000),
-  DATABASE_URL: z
-    .string()
-    .min(1)
-    .default("postgresql://shoppingmaps:shoppingmaps_dev@127.0.0.1:5436/shoppingmaps_db"),
-  REDIS_URL: z
-    .string()
-    .min(1)
-    .default("redis://:shoppingmaps_redis_dev@127.0.0.1:6383"),
-  CONFIGS_DIR: z
-    .string()
-    .default(path.resolve(process.cwd(), "../shared/configs")),
-  AUTO_MIGRATE: booleanFlag(true),
-  CORS_ORIGIN: z.string().default("*"),
-  ENABLE_SWAGGER: booleanFlag(true),
-  CACHE_TTL_SECONDS: z.coerce.number().int().min(10).max(86400).default(300),
-});
+const DEV_DEFAULT_SECRETS = ["shoppingmaps_dev", "shoppingmaps_redis_dev"];
+
+const EnvSchema = z
+  .object({
+    NODE_ENV: z.enum(["development", "test", "production"]).default("development"),
+    HOST: z.string().default("0.0.0.0"),
+    PORT: z.coerce.number().int().min(1).max(65535).default(3000),
+    DATABASE_URL: z
+      .string()
+      .min(1)
+      .default("postgresql://shoppingmaps:shoppingmaps_dev@127.0.0.1:5436/shoppingmaps_db"),
+    REDIS_URL: z
+      .string()
+      .min(1)
+      .default("redis://:shoppingmaps_redis_dev@127.0.0.1:6383"),
+    CONFIGS_DIR: z
+      .string()
+      .default(path.resolve(process.cwd(), "../shared/configs")),
+    AUTO_MIGRATE: booleanFlag(true),
+    CORS_ORIGIN: z.string().default("*"),
+    ENABLE_SWAGGER: booleanFlag(true),
+    CACHE_TTL_SECONDS: z.coerce.number().int().min(10).max(86400).default(300),
+  })
+  .superRefine((data, ctx) => {
+    if (data.NODE_ENV !== "production") return;
+    const checks: Array<{ field: "DATABASE_URL" | "REDIS_URL"; value: string }> = [
+      { field: "DATABASE_URL", value: data.DATABASE_URL },
+      { field: "REDIS_URL", value: data.REDIS_URL },
+    ];
+    for (const { field, value } of checks) {
+      if (DEV_DEFAULT_SECRETS.some((secret) => value.includes(secret))) {
+        ctx.addIssue({
+          code: z.ZodIssueCode.custom,
+          path: [field],
+          message: `${field} não pode utilizar valor padrão de desenvolvimento em NODE_ENV=production.`,
+        });
+      }
+    }
+  });
 
 export type EnvValues = z.infer<typeof EnvSchema>;
 
