@@ -2,7 +2,7 @@
 
 - **Projeto:** `products/shoppingmaps` (Produto B2C — Navegação Indoor para Shoppings e Ambientes Fechados)
 - **Status:** `Active`
-- **Atualizado em:** `2026-12-23`
+- **Atualizado em:** `2026-12-31`
 - **Spec Skill:** `novactrum-spec-workflow`
 
 ---
@@ -36,7 +36,7 @@ GPS tradicional perde precisão em ambientes internos (shoppings, galerias, cent
 - **Dados desatualizados de lojas fechadas/mudadas:** sincronização incremental limpa com camada remota quando online.
 
 ## 7. Segurança, Privacidade (LGPD) & Restrições
-- Zero segredos versionados no repositório público.
+- Zero segredos versionados no repositório público. O Compose exige `POSTGRES_PASSWORD` e `REDIS_PASSWORD` (`:?required`), sem senha default.
 - Minimização de dados de localização do usuário conforme boas práticas de privacidade/LGPD.
 - Transporte estritamente via HTTPS (`https://shoppingmaps-api.novactrum.com.br`), API em bind loopback `127.0.0.1:3600` e ATS estrito no app iOS.
 
